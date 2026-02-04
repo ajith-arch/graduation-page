@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>University of Utah Graduation Information</title>
+
+  <style>
+    :root{
+      /* Keep your color system: white background + Utah red + black */
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #5b5b5b;
+
+      --red: #b31b1b;          /* main Utah red feel */
+      --red-dark: #8f1414;     /* hover / emphasis */
+      --black: #111111;
+
+      --line: #e9e9e9;
+      --card: #ffffff;
+
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+
+      --container: 1120px;
+      --gap: 24px;
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a{ color: inherit; text-decoration: none; }
+    img{ max-width:100%; display:block; }
+
+    .container{
+      width: min(var(--container), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 0;
+      gap: 18px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      min-width: 260px;
+    }
+    .brand img{
+      width: 160px;
+      height: 40px;
+      object-fit: contain;
+    }
+    .brand h1{
+      font-size: 16px;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: .2px;
+      display:none; /* keep if you want text next to logo */
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav a{
+      font-size: 14px;
+      color: #222;
+      padding: 10px 10px;
+      border-radius: 10px;
+      position: relative;
+      font-weight: 600;
+    }
+    .nav a:hover{
+      background: #f6f6f6;
+    }
+
+    /* Mobile nav */
+    .menu-btn{
+      display:none;
+      border: 1px solid var(--line);
+      background: white;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero{
+      padding: 34px 0 18px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: var(--gap);
+      align-items: stretch;
+    }
+    .hero-card{
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      background: var(--card);
+    }
+
+    .hero-left{
+      padding: 30px;
+      display:flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      background: #fff1f1;
+      color: var(--red);
+      border: 1px solid #ffd4d4;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12px;
+      width: fit-content;
+    }
+    .hero-left h2{
+      margin: 14px 0 10px;
+      font-size: 40px;
+      line-height: 1.08;
+      letter-spacing: -0.6px;
+    }
+    .hero-left p{
+      margin: 0 0 18px;
+      color: var(--muted);
+      max-width: 56ch;
+      font-size: 16px;
+    }
+    .cta-row{
+      display:flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .15s ease;
+    }
+    .btn-primary{
+      background: var(--red);
+      color: white;
+      border-color: var(--red);
+    }
+    .btn-primary:hover{ background: var(--red-dark); border-color: var(--red-dark); }
+
+    .btn-primary-stole{
+      background: var(--red);
+      color: white;
+      border-color: var(--red);
+      margin-top: 30px;
+    }
+
+    .btn-primary-stole:hover{ background: var(--red-dark); border-color: var(--red-dark); }
+
+    .btn-ghost{
+      background: #ffffff;
+      border-color: var(--line);
+      color: var(--text);
+    }
+    .btn-ghost:hover{ background:#f6f6f6; }
+
+    .hero-right{
+      display:flex;
+      flex-direction: column;
+    }
+    .hero-media{
+      height: 100%;
+      min-height: 280px;
+      position: relative;
+      background: #fafafa;
+    }
+    .hero-media img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-media::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.15));
+      pointer-events:none;
+    }
+    .hero-meta{
+      padding: 18px 18px 20px;
+      border-top: 1px solid var(--line);
+      background: white;
+    }
+    .meta-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .meta-item{
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .meta-item .label{
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .meta-item .value{
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--black);
+    }
+
+    /* Section base */
+    section{
+      padding: 28px 0;
+    }
+    .section-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .section-title{
+      margin:0;
+      font-size: 22px;
+      letter-spacing: -0.2px;
+    }
+    .section-sub{
+      margin:0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 70ch;
+    }
+
+    /* Info cards */
+    .cards-4{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--gap);
+    }
+    .card{
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.05);
+    }
+    .card h3{
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 900;
+    }
+    .card p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Shop grid */
+    .shop-grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--gap);
+    }
+    .shop-card{
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow:hidden;
+      background: white;
+      box-shadow: 0 10px 24px rgba(0,0,0,.06);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .shop-card:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0,0,0,.10);
+    }
+    .shop-img{
+      aspect-ratio: 1/1;
+      background:#f6f6f6;
+      position: relative;
+    }
+    .shop-img img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+    }
+    .shop-body{
+      padding: 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .shop-body strong{
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .shop-link{
+      color: var(--red);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    /* Feature split */
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gap);
+      align-items: center;
+    }
+    .feature{
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      background: white;
+    }
+    .feature-inner{
+      padding: 22px;
+      height: 360px;
+    }
+    .feature h3{
+      margin: 0 0 10px; 
+      font-size: 20px;
+      letter-spacing: -0.2px;
+      padding-top: 20px;
+    }
+    .feature p{
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .feature ul{
+      margin: 0;
+      padding-left: 18px;
+      color: #333;
+      font-size: 14px;
+    }
+    .feature-media{
+      height: 360px;
+      background:#f6f6f6;
+    }
+    .feature-media img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+    }
+
+    /* Timeline */
+    .timeline{
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: white;
+      box-shadow: 0 6px 18px rgba(0,0,0,.05);
+    }
+    .t-item{
+      display:grid;
+      grid-template-columns: 140px 1fr;
+      gap: 14px;
+      padding: 14px 10px;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .t-item:last-child{ border-bottom: none; }
+    .t-date{
+      font-weight: 900;
+      color: var(--red);
+      font-size: 13px;
+    }
+    .t-title{
+      margin: 0 0 6px;
+      font-weight: 900;
+      font-size: 15px;
+    }
+    .t-desc{
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer{
+      border-top: 1px solid var(--line);
+      padding: 22px 0 28px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-row{
+      display:flex;
+      align-items:flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-row a{
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .cards-4{ grid-template-columns: repeat(2, 1fr); }
+      .shop-grid{ grid-template-columns: repeat(2, 1fr); }
+      .split{ grid-template-columns: 1fr; }
+      .feature-media{ height: 280px; }
+    }
+    @media (max-width: 640px){
+      .nav{ display:none; }
+      .menu-btn{ display:inline-flex; }
+      .cards-4{ grid-template-columns: 1fr; }
+      .shop-grid{ grid-template-columns: 1fr; }
+      .hero-left h2{ font-size: 32px; }
+      .t-item{ grid-template-columns: 1fr; }
+      .t-date{ margin-bottom: 6px; }
+    }
+
+    /* Mobile nav dropdown */
+    .mobile-nav{
+      display:none;
+      padding: 12px 0 18px;
+      border-top: 1px solid var(--line);
+    }
+    .mobile-nav a{
+      display:block;
+      padding: 12px 0;
+      font-weight: 800;
+      color: #222;
+    }
+    .mobile-nav a:hover{ color: var(--red); }
+    .mobile-nav.show{ display:block; }
+
+
+    /* 3 image tabs */
+.promo-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+
+.promo-card{
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 10px 24px rgba(0,0,0,.06);
+  transition: transform .15s ease, box-shadow .15s ease;
+  display: block;
+  height: 300px;
+}
+
+.promo-card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0,0,0,.10);
+}
+
+.promo-media{
+  width: 100%;
+  height: 240px;
+  aspect-ratio: 16 / 9; /* nice modern banner ratio */
+  background: #f6f6f6;
+}
+
+.promo-media img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.promo-caption{
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.promo-caption strong{
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.promo-caption span{
+  color: var(--red);
+  font-weight: 900;
+  font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .promo-grid{ grid-template-columns: 1fr; }
+  .promo-media{ aspect-ratio: 2 / 1; }
+}
+
+/* Stole section: text + inside-image (right) */
+.feature-inner.stole{
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 18px;
+  align-items: center;
+  height: 360px; /* keep your existing height */
+}
+
+.stole-copy{
+  min-width: 0;
+}
+
+.stole-art{
+  height: 100%;
+  /* border-radius: 14px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: #f6f6f6; */
+}
+
+.stole-art img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Mobile */
+@media (max-width: 980px){
+  .feature-inner.stole{
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .stole-art{
+    height: 240px;
+  }
+}
+
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+
+          <div class="hero-card">
+            <div class="hero-left">
+              <div class="pill">Grad Fair 2026 • Main Campus Store</div>
+              <h2>Everything you need for graduation, in one place.</h2>
+              <p>
+                Order your graduation essentials early to lock in the right size and tassel color.
+                Pick up at Grad Fair or ship directly to your home.
+              </p>
+
+              <div class="cta-row">
+                <a class="btn btn-primary" href="#shop">Shop graduation essentials</a>
+                <a class="btn btn-ghost" href="#events">View deadlines</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card hero-right">
+            <div class="hero-media">
+              <img src="image/gradpic.png" alt="Graduation" />
+            </div>
+            <div class="hero-meta">
+              <div class="meta-grid">
+                <div class="meta-item">
+                  <div class="label">Grad Fair dates</div>
+                  <div class="value">Mar 26–28, 2026</div>
+                </div>
+                <div class="meta-item">
+                  <div class="label">Sales start</div>
+                  <div class="value">March 1</div>
+                </div>
+                <div class="meta-item">
+                  <div class="label">Pickup</div>
+                  <div class="value">At Grad Fair</div>
+                </div>
+                <div class="meta-item">
+                  <div class="label">Shipping</div>
+                  <div class="value">Through May</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Info -->
+    <section id="resources">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">How it works</h3>
+          </div>
+        </div>
+
+        <div class="cards-4">
+          <div class="card">
+            <h3>Preorder online</h3>
+            <p>Best way to guarantee correct sizing and tassel color.</p>
+          </div>
+          <div class="card">
+            <h3>Pick up at Grad Fair</h3>
+            <p>Quick pickup and easy exchanges if sizing needs adjustment.</p>
+          </div>
+          <div class="card">
+            <h3>Ship to home</h3>
+            <p>Can’t attend Grad Fair? Ship regalia directly to your address.</p>
+          </div>
+          <div class="card">
+            <h3>College-specific details</h3>
+            <p>Check with your college advisor for degree-specific timelines and items.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop -->
+    <section id="shop">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">Shop for graduation</h3>
+          </div>
+        </div>
+
+        <div class="shop-grid">
+          <a class="shop-card" href="#">
+            <div class="shop-img">
+              <img src="image/gradpack.png" alt="Grad Packs" />
+            </div>
+            <div class="shop-body">
+              <strong>Shop all grad packs</strong>
+              <span class="shop-link">View</span>
+            </div>
+          </a>
+
+          <a class="shop-card" href="#">
+            <div class="shop-img">
+              <img src="image/diplomaframe.jpg" alt="Diploma Frames" />
+            </div>
+            <div class="shop-body">
+              <strong>Shop diploma frames</strong>
+              <span class="shop-link">View</span>
+            </div>
+          </a>
+
+          <a class="shop-card" href="#announcements">
+            <div class="shop-img">
+              <img src="image/announcement.png" alt="Grad Announcements" />
+            </div>
+            <div class="shop-body">
+              <strong>Shop announcements</strong>
+              <span class="shop-link">View</span>
+            </div>
+          </a>
+
+          <a class="shop-card" href="#">
+            <div class="shop-img">
+              <img src="image/grad-gifts.png" alt="Grad Gifts" />
+            </div>
+            <div class="shop-body">
+              <strong>Shop grad gifts</strong>
+              <span class="shop-link">View</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature: Stole of Gratitude -->
+<!-- Feature: Stole of Gratitude -->
+<section>
+  <div class="container">
+    <div class="split">
+
+      <!-- LEFT: text + stole product image inside same card -->
+      <div class="feature">
+        <div class="feature-inner stole">
+          <div class="stole-copy">
+            <div class="pill">Tradition</div>
+            <h3>Stole of Gratitude</h3>
+            <p>
+              After commencement, graduates present the stole to someone who provided extraordinary help or support.
+            </p>
+            <ul>
+              <li>Included in every grad pack</li>
+              <li>Wear during commencement</li>
+              <li>Gift after the ceremony</li>
+            </ul>
+
+            <div class="cta-row" style="margin-top:16px;">
+              <a class="btn btn-primary-stole" href="#shop">Shop grad packs</a>
+            </div>
+          </div>
+
+          <div class="stole-art">
+            <img src="image/stole.avif" alt="Stole of Gratitude" />
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: stole girl image card -->
+      <div class="feature hero-card">
+        <div class="feature-media">
+          <img src="image/stolegirl.png" alt="Graduate holding diploma cover" />
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+    <!-- Events & Deadlines -->
+    <section id="events">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">Important events and deadlines</h3>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="t-item">
+            <div class="t-date">Mar 1</div>
+            <div>
+              <p class="t-title">Graduation essentials available</p>
+              <p class="t-desc">Start ordering packs, regalia, and required items.</p>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-date">Mar 26–28</div>
+            <div>
+              <p class="t-title">Grad Fair at Main Campus Store</p>
+              <p class="t-desc">Pick up preorders, exchange sizes, take professional headshots, explore Jostens options.</p>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-date">Apr 30 • 6:00 PM</div>
+            <div>
+              <p class="t-title">University Commencement</p>
+              <p class="t-desc">Held at the Jon M. Huntsman Center. University-wide ceremony.</p>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-date">Through May</div>
+            <div>
+              <p class="t-title">Shipping window</p>
+              <p class="t-desc">Students who can’t attend Grad Fair can ship regalia directly to home.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Announcements -->
+    <section id="announcements">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">Announcements and Jostens</h3>
+          </div>
+        </div>
+
+<div class="promo-grid">
+
+  <a class="promo-card" href="#announcements">
+    <div class="promo-media">
+      <img src="image/utech.avif" alt="U Tech promotion"/>
+    </div>
+    <div class="promo-caption">
+      <strong>Graduating? UTech deals</strong>
+      <span>Shop</span>
+    </div>
+  </a>
+
+  <a class="promo-card" href="#announcements">
+    <div class="promo-media">
+      <img src="image/shop-announcement.avif" alt="Custom announcements" />
+    </div>
+    <div class="promo-caption">
+      <strong>Custom announcements</strong>
+      <span>Shop</span>
+    </div>
+  </a>
+
+  <a class="promo-card" href="#announcements">
+    <div class="promo-media">
+      <img src="image/shop-jaston.avif" alt="Jostens class rings and announcements" />
+    </div>
+    <div class="promo-caption">
+      <strong>Jostens: rings + announcements</strong>
+      <span>Explore</span>
+    </div>
+  </a>
+
+</div>
+
+
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+
+    btn?.addEventListener('click', () => {
+      mobileNav.classList.toggle('show');
+    });
+  </script>
+</body>
+</html>
